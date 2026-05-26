@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 下面这行让手机浏览器正确缩放，移动端必须加 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎程序</title>
+    <style>
+        /* ====== 页面样式 ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* 背景渐变：从上到下的蓝紫色 */
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            /* 让内容占满整个屏幕高度 */
+            min-height: 100vh;
+            /* 把内容水平和垂直居中 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 字体 */
+            font-family: -apple-system, "Microsoft YaHei", sans-serif;
+            padding: 20px;
+        }
+
+        /* 白色卡片 */
+        .card {
+            background: white;
+            /* 圆角 */
+            border-radius: 20px;
+            /* 内边距 */
+            padding: 40px 30px;
+            /* 阴影 */
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            /* 卡片最大宽度（手机上也不会太宽） */
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 标题 */
+        .card h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .card p.subtitle {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        /* 输入框 */
+        .card input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            /* 去掉输入框默认的外边框光晕 */
+            outline: none;
+            /* 过渡动画：输入框颜色变化更平滑 */
+            transition: border-color 0.3s;
+        }
+
+        /* 当用户点击输入框时，边框变成紫色 */
+        .card input:focus {
+            border-color: #667eea;
+        }
+
+        /* 按钮 */
+        .card button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        /* 鼠标按下时按钮稍微缩小，有按下去的感觉 */
+        .card button:active {
+            transform: scale(0.96);
+        }
+
+        /* 欢迎语显示区域 */
+        .result {
+            margin-top: 24px;
+            padding: 16px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            font-size: 20px;
+            color: #667eea;
+            /* 默认隐藏，等用户点击按钮后再显示 */
+            display: none;
+        }
+
+        /* 显示状态（JavaScript 会加这个 class） */
+        .result.show {
+            display: block;
+            /* 淡入动画 */
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 白色卡片容器 -->
+    <div class="card">
+        <h1>你好！</h1>
+        <p class="subtitle">输入你的名字，我会欢迎你</p>
+
+        <!--
+          输入框：id="nameInput" 是它的唯一标识
+          placeholder 是占位提示文字
+        -->
+        <input id="nameInput" type="text" placeholder="请输入你的名字" autofocus>
+
+        <!--
+          按钮：onclick 是 HTML 属性，点击后执行后面的 JavaScript 代码
+          这里调用 showWelcome() 函数（在后面定义）
+        -->
+        <button onclick="showWelcome()">点击欢迎我</button>
+
+        <!-- 欢迎语会显示在这里 -->
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        // ====== JavaScript 逻辑 ======
+        // 这段代码负责：拿到用户输入的名字 → 显示欢迎语
+
+        /**
+         * 显示欢迎语的函数
+         * 函数名：showWelcome
+         * 作用：被按钮调用时执行
+         */
+        function showWelcome() {
+            // 第1步：通过 id 找到输入框元素
+            // document.getElementById() 是 JS 内置方法，用来找到 HTML 元素
+            var inputElement = document.getElementById("nameInput");
+
+            // 第2步：获取输入框里的文字
+            // .value 表示输入框里当前的内容
+            var name = inputElement.value;
+
+            // 第3步：如果用户什么都没输入，给个默认名字
+            // .trim() 去掉首尾空格，防止用户只打了空格
+            if (name.trim() === "") {
+                name = "神秘人";
+            }
+
+            // 第4步：拼出欢迎语
+            var message = "欢迎你，" + name + "！";
+
+            // 第5步：找到显示结果的区域
+            var resultElement = document.getElementById("result");
+
+            // 第6步：把欢迎语放进去
+            resultElement.textContent = message;
+
+            // 第7步：让它显示出来（添加 show 这个 class）
+            resultElement.className = "result show";
+        }
+
+        // ====== 附加功能：按回车键也能触发欢迎 ======
+        // 找到输入框
+        var inputElement = document.getElementById("nameInput");
+        // 监听键盘按键事件
+        inputElement.addEventListener("keyup", function(event) {
+            // 如果按的是回车键（键码是 13）
+            if (event.keyCode === 13) {
+                // 调用欢迎函数
+                showWelcome();
+            }
+        });
+    </script>
+</body>
+</html>
